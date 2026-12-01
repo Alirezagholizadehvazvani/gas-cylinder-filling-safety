@@ -1,4 +1,4 @@
-# Gas Cylinder Filling Safety System — Digital Prototype
+# Gas Cylinder Filling Safety System: Digital Prototype
 
 [![CI](https://github.com/Alirezagholizadehvazvani/gas-cylinder-filling-safety/actions/workflows/ci.yml/badge.svg)](https://github.com/Alirezagholizadehvazvani/gas-cylinder-filling-safety/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
@@ -35,9 +35,9 @@ Cylinder filling shops handle high-pressure oxygen and nitrogen. Uncontrolled ov
 
 ## Design documents
 
-The full engineering design — process description, hazard analysis,
+The full engineering design (process description, hazard analysis,
 SRS, defense-in-depth architecture, and the T-01 to T-17 digital
-safety test plan this code is verified against — is in
+safety test plan this code is verified against) is in
 [`design/`](design/).
 
 ## Defense-in-depth (summary)
@@ -94,9 +94,9 @@ gas-cylinder-filling-safety/
 
 ## Engineering decisions highlighted
 
-- **Bounded valve-close verification** — a CLOSE command is not trusted until feedback confirms CLOSED within a timeout; otherwise the system records `SAFE STATE NOT VERIFIED` and stays locked.
-- **No automatic restart** — pressure drop or power restore never re-opens the path; Reset + Start are required.
-- **Reset blocked while pressure elevated** — self-check rejects return to READY if pressure is still ≥ warning threshold.
+- **Bounded valve-close verification**: a CLOSE command is not trusted until feedback confirms CLOSED within a timeout; otherwise the system records `SAFE STATE NOT VERIFIED` and stays locked.
+- **No automatic restart**: pressure drop or power restore never re-opens the path; Reset + Start are required.
+- **Reset blocked while pressure elevated**: self-check rejects return to READY if pressure is still ≥ warning threshold.
 - **Continuous command/feedback monitoring** while filling, not only at the moment of CLOSE.
 - **Structured event log** with typed events for later analysis and SRS coverage.
 
@@ -117,4 +117,4 @@ Digital prototype / simulation stage. Component selection, physical prototype, a
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
